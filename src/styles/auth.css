@@ -1,0 +1,45 @@
+/* auth.css — login page layout, dividers, and social section. */
+
+.login-root {
+  @apply h-screen bg-[linear-gradient(to_right,_#e60a54_50%,_#3b3b3b_50%)] flex items-center justify-center;
+}
+.login-card-root {
+  @apply w-full p-4 mx-4 bg-white border md:w-auto border-primary rounded-xl md:p-8 md:mx-0;
+}
+.revvit-logo-wrapper {
+  @apply flex flex-col items-center justify-center w-full font-medium text-gray;
+}
+.login-form-logo {
+  @apply h-10 mb-1 w-14;
+}
+
+.btn-wrapper {
+  @apply flex items-center justify-between w-full h-full mt-8 text-primary;
+}
+.login-btn {
+  @apply px-8 py-2 text-base font-normal text-white rounded-lg bg-primary md:px-12 md:py-3;
+}
+.forgot-password-text {
+  @apply text-base font-normal cursor-pointer text-primary;
+}
+.divider-wraper {
+  @apply flex items-center my-4 md:my-8;
+}
+.divider-line {
+  @apply w-full border-primary;
+}
+.divider-content {
+  @apply px-4 text-base font-semibold text-primary;
+}
+.social-media-section {
+  @apply flex flex-col items-center;
+}
+.social-media-title {
+  @apply text-lg font-normal text-primary;
+}
+.social-media-icon-section {
+  @apply flex items-center justify-center w-full gap-8 mt-4 md:mt-8;
+}
+.social-media-icon {
+  @apply w-8 h-8 cursor-pointer;
+}

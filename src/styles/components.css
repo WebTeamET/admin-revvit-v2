@@ -1,0 +1,302 @@
+/* components.css — composed/domain UI: notifications, listing/detail views,
+   editor output, modal, tabs, and color swatches. */
+
+.notifications .dropDown-title {
+  @apply border-b border-grey-200;
+}
+.notifications ul.dropDown-list li:not(:first-child),
+.userDropDown .dropDown-list li:not(:first-child) {
+  @apply border-t border-dashed border-grey-200;
+}
+.notifications .dropDown-list::-webkit-scrollbar {
+  @apply w-[3px] bg-transparent;
+}
+.notifications .dropDown-list::-webkit-scrollbar-thumb {
+  @apply bg-gray/10;
+}
+
+.listing-vehicle .img.landscape {
+  @apply relative overflow-hidden pt-[60%];
+}
+.listing-vehicle .landscape img {
+  @apply absolute top-0 left-0 object-cover w-full h-full;
+}
+
+.details-single .listing-detail-detail ul {
+  @apply flex flex-col items-start justify-start gap-3 p-0 m-0;
+}
+.details-single .listing-detail-detail ul li {
+  @apply flex flex-wrap items-center w-full sm:gap-3;
+}
+.details-single .listing-detail-detail ul li .text {
+  @apply flex flex-wrap items-center justify-start flex-1 gap-2 p-0 m-0 text-sm text-opacity-75 text-gray;
+}
+.details-single .listing-detail-detail ul li .value {
+  @apply flex-1;
+}
+
+.listing-detail-title h2 {
+  @apply p-0 m-0 text-2xl not-italic font-medium capitalize text-gray lg:text-2xl;
+}
+.details_overview {
+  @apply border-0 border-b-[1px] border-solid border-gray border-opacity-20 pb-10 last:mb-0 last:pb-0 last:border-b-0;
+}
+.details_overview .listing-detail-detail ul {
+  @apply flex flex-col items-start justify-start w-full gap-5 p-0 m-0;
+}
+.details_overview .listing-detail-detail ul li {
+  @apply flex flex-wrap items-center justify-start w-full gap-4 p-0 m-0 sm:flex-row sm:gap-0;
+}
+.details_overview .listing-detail-detail ul li > * {
+  @apply flex-1;
+}
+.details_overview .listing-detail-detail ul li .text,
+.details_overview .listing-detail-detail ul li .value {
+  @apply flex flex-wrap items-center justify-start w-auto gap-2 p-0 m-0 text-sm not-italic font-normal capitalize text-gray;
+}
+
+.details_overview .listing-detail-detail ul li .text svg {
+  @apply text-lg;
+}
+
+.fancybox__container {
+  @apply z-[999999];
+}
+.grid-img_block.img {
+  @apply first:col-span-2 first:row-span-3 relative overflow-hidden block w-full max-md:pt-[calc(4/5*100%)] md:pt-[calc(9/16*100%)];
+}
+.grid-img_block.img img {
+  @apply absolute top-0 left-0 object-cover w-full h-full;
+}
+.grid-img_block.img:first-child img {
+  @apply object-cover w-full h-full;
+}
+
+.txt_area p,
+.txt_area ol,
+.ck.ck-editor__editable_inline p,
+.ck.ck-editor__editable_inline ol {
+  @apply mb-5 last:mb-0 text-sm text-gray;
+}
+.txt_area ol,
+.ck.ck-editor__editable_inline ol {
+  @apply px-5;
+}
+.txt_area ol li,
+.ck.ck-editor__editable_inline ol li {
+  @apply mb-2 last:mb-0 list-decimal;
+}
+
+.ck-editor__editable {
+  min-height: 200px !important;
+  max-height: 300px !important;
+}
+
+.modal-content {
+  @apply flex flex-col items-center justify-center m-0 p-5 sm:p-8 gap-8;
+}
+
+.details-view-single .listing-detail-detail ul {
+  @apply flex flex-col items-start justify-start m-0 p-0 gap-3;
+}
+.details-view-single .listing-detail-detail ul li {
+  @apply flex flex-wrap items-center w-full sm:gap-3;
+}
+.details-view-single .listing-detail-detail ul li .text {
+  @apply flex flex-wrap items-center justify-start m-0 p-0 gap-2 flex-1 text-gray text-sm text-opacity-75;
+}
+.details-view-single .listing-detail-detail ul li .value {
+  @apply flex-1;
+}
+
+.tabs {
+  @apply flex flex-wrap items-center gap-4;
+}
+.tabs.active {
+  @apply text-primary;
+}
+.add-tabs .tabs.active {
+  @apply bg-primary text-white rounded-tl-lg rounded-tr-lg;
+}
+.tabs.active span {
+  @apply bg-primary border-primary text-white;
+}
+
+.live-car_list .img-grid {
+  @apply sm:grid-cols-2;
+}
+
+.value > span[aria-label] {
+  @apply w-7 h-7 rounded-full bg-black/10 block p-[2px] overflow-hidden border border-gray/10;
+}
+
+.value span[aria-label='#000000'] span {
+  @apply w-full h-full bg-black block rounded-full;
+}
+
+.value span[aria-label='#FFFFFF'] span {
+  @apply w-full h-full bg-white block rounded-full;
+}
+
+.value span[aria-label='#C0C0C0'] span {
+  @apply w-full h-full bg-[#C0C0C0] block rounded-full;
+}
+
+.value span[aria-label='#808080'] span {
+  @apply w-full h-full bg-[#808080] block rounded-full;
+}
+
+.value span[aria-label='#0000FF'] span {
+  @apply w-full h-full bg-[#0000FF] block rounded-full;
+}
+
+.value span[aria-label='#FF0000'] span {
+  @apply w-full h-full bg-[#FF0000] block rounded-full;
+}
+
+.value span[aria-label='#FFFF00'] span {
+  @apply w-full h-full bg-[#FFFF00] block rounded-full;
+}
+
+.value span[aria-label='#008000'] span {
+  @apply w-full h-full bg-[#008000] block rounded-full;
+}
+
+.value span[aria-label='#800080'] span {
+  @apply w-full h-full bg-[#800080] block rounded-full;
+}
+
+.value span[aria-label='#FFA500'] span {
+  @apply w-full h-full bg-[#FFA500] block rounded-full;
+}
+
+.value span[aria-label='#F5F5DC'] span {
+  @apply w-full h-full bg-[#F5F5DC] block rounded-full;
+}
+
+.value span[aria-label='#A52A2A'] span {
+  @apply w-full h-full bg-[#A52A2A] block rounded-full;
+}
+
+.value span[aria-label='#CD7F32'] span {
+  @apply w-full h-full bg-[#CD7F32] block rounded-full;
+}
+
+.value span[aria-label='#FFD700'] span {
+  @apply w-full h-full bg-[#FFD700] block rounded-full;
+}
+
+.value span[aria-label='#FFC0CB'] span {
+  @apply w-full h-full bg-[#FFC0CB] block rounded-full;
+}
+
+.value span[aria-label='#B87333'] span {
+  @apply w-full h-full bg-[#B87333] block rounded-full;
+}
+
+.value span[aria-label='#FF00FF'] span {
+  @apply w-full h-full bg-[#FF00FF] block rounded-full;
+}
+
+.value span[aria-label='#40E0D0'] span {
+  @apply w-full h-full bg-[#40E0D0] block rounded-full;
+}
+
+.value span[aria-label='#00FF00'] span {
+  @apply w-full h-full bg-[#00FF00] block rounded-full;
+}
+
+.value span[aria-label='Black'] span,
+.list-unstyled span[aria-label='Black'] span {
+  @apply block w-full h-full bg-black rounded-full;
+}
+
+.value span[aria-label='White'] span,
+.list-unstyled span[aria-label='White'] span {
+  @apply block w-full h-full bg-white rounded-full;
+}
+
+.value span[aria-label='Silver'] span,
+.list-unstyled span[aria-label='Silver'] span {
+  @apply w-full h-full bg-[#C0C0C0] block rounded-full;
+}
+
+.value span[aria-label='Gray'] span,
+.list-unstyled span[aria-label='Gray'] span {
+  @apply w-full h-full bg-[#808080] block rounded-full;
+}
+
+.value span[aria-label='Blue'] span,
+.list-unstyled span[aria-label='Blue'] span {
+  @apply w-full h-full bg-[#0000FF] block rounded-full;
+}
+
+.value span[aria-label='Red'] span,
+.list-unstyled span[aria-label='Red'] span {
+  @apply w-full h-full bg-[#FF0000] block rounded-full;
+}
+
+.value span[aria-label='Yellow'] span,
+.list-unstyled span[aria-label='Yellow'] span {
+  @apply w-full h-full bg-[#FFFF00] block rounded-full;
+}
+
+.value span[aria-label='Green'] span,
+.list-unstyled span[aria-label='Green'] span {
+  @apply w-full h-full bg-[#008000] block rounded-full;
+}
+
+.value span[aria-label='Purple'] span,
+.list-unstyled span[aria-label='#800080'] span {
+  @apply w-full h-full bg-[#800080] block rounded-full;
+}
+
+.value span[aria-label='Orange'] span,
+.list-unstyled span[aria-label='Orange'] span {
+  @apply w-full h-full bg-[#FFA500] block rounded-full;
+}
+
+.value span[aria-label='Beige'] span,
+.list-unstyled span[aria-label='Beige'] span {
+  @apply w-full h-full bg-[#F5F5DC] block rounded-full;
+}
+
+.value span[aria-label='Brown'] span,
+.list-unstyled span[aria-label='Brown'] span {
+  @apply w-full h-full bg-[#A52A2A] block rounded-full;
+}
+
+.value span[aria-label='Bronze'] span,
+.list-unstyled span[aria-label='Bronze'] span {
+  @apply w-full h-full bg-[#CD7F32] block rounded-full;
+}
+
+.value span[aria-label='Gold'] span,
+.list-unstyled span[aria-label='Gold'] span {
+  @apply w-full h-full bg-[#FFD700] block rounded-full;
+}
+
+.value span[aria-label='Pink'] span,
+.list-unstyled span[aria-label='Pink'] span {
+  @apply w-full h-full bg-[#FFC0CB] block rounded-full;
+}
+
+.value span[aria-label='Copper'] span,
+.list-unstyled span[aria-label='Copper'] span {
+  @apply w-full h-full bg-[#B87333] block rounded-full;
+}
+
+.value span[aria-label='Magenta'] span,
+.list-unstyled span[aria-label='Magenta'] span {
+  @apply w-full h-full bg-[#FF00FF] block rounded-full;
+}
+
+.value span[aria-label='Turquoise'] span,
+.list-unstyled span[aria-label='Turquoise'] span {
+  @apply w-full h-full bg-[#40E0D0] block rounded-full;
+}
+
+.value span[aria-label='Lime'] span,
+.list-unstyled span[aria-label='Lime'] span {
+  @apply w-full h-full bg-[#00FF00] block rounded-full;
+}

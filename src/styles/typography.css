@@ -1,0 +1,94 @@
+/* typography.css — titles, headings, sub-headings, and text-opacity helpers. */
+
+.title-gray {
+  @apply text-gray block w-full m-0 p-0 mb-3 last:mb-0;
+}
+.title-gray h2 {
+  @apply text-2xl font-semibold;
+}
+.title-gray h3 {
+  @apply text-xl font-semibold;
+}
+.title-gray h4 {
+  @apply text-lg font-semibold;
+}
+.title-gray h5 {
+  @apply text-base font-semibold;
+}
+.title-gray h6 {
+  @apply text-sm font-semibold;
+}
+
+.title-primary {
+  @apply text-primary block w-full m-0 p-0 mb-3 last:mb-0;
+}
+.title-primary h2 {
+  @apply text-2xl font-semibold;
+}
+.title-primary h3 {
+  @apply text-xl font-semibold;
+}
+.title-primary h4 {
+  @apply text-lg font-semibold;
+}
+.title-primary h5 {
+  @apply text-base font-semibold;
+}
+.title-primary h6 {
+  @apply text-sm font-semibold;
+}
+
+.title-white {
+  @apply text-white;
+}
+
+.heading-1 {
+  @apply text-2xl lg:text-4xl font-bold capitalize;
+}
+.heading-2 {
+  @apply text-xl lg:text-3xl font-bold capitalize;
+}
+.heading-3 {
+  @apply text-lg lg:text-2xl font-bold capitalize;
+}
+.heading-4 {
+  @apply text-base lg:text-xl font-bold capitalize;
+}
+.heading-5 {
+  @apply text-sm lg:text-lg font-bold;
+}
+.heading-6 {
+  @apply text-sm font-bold capitalize;
+}
+
+.subHeading-3 {
+  @apply text-xl;
+}
+.subHeading-5 {
+  @apply text-base;
+}
+.subHeading-6 {
+  @apply text-xs;
+}
+
+.text-70 {
+  @apply text-opacity-70;
+}
+.text-60 {
+  @apply text-opacity-60;
+}
+.text-50 {
+  @apply text-opacity-50;
+}
+.text-40 {
+  @apply text-opacity-40;
+}
+.text-30 {
+  @apply text-opacity-30;
+}
+.text-20 {
+  @apply text-opacity-20;
+}
+.text-10 {
+  @apply text-opacity-10;
+}

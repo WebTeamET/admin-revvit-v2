@@ -1,0 +1,76 @@
+/* forms.css — form fields, textareas, selects, and radio controls.
+   `.flex-center` lives here because `.custom-radio*` @apply it (same-file requirement). */
+
+.form-title-section {
+  @apply flex items-center justify-between w-full mt-4 font-normal text-primary;
+}
+
+.form-textarea {
+  @apply w-full text-gray text-sm font-normal border border-gray/10 outline-none rounded-md p-2 focus:border-primary bg-transparent;
+}
+.form-field-wrapper {
+  @apply flex flex-col gap-5;
+}
+
+.login-root .form-field {
+  @apply md:min-w-[500px] w-full h-12 text-primary text-lg border border-primary outline-none rounded-lg px-4;
+}
+.login-root .form-field::placeholder {
+  @apply text-base font-light;
+}
+
+.form-field {
+  @apply w-full h-[46px] text-gray text-sm font-normal border border-gray/10 outline-none shadow-none rounded-md px-4 focus:border-primary bg-transparent;
+}
+.form-field::placeholder {
+  @apply text-gray text-opacity-40 text-sm font-normal;
+}
+.form-field-white {
+  @apply w-full h-[46px] text-gray text-sm font-normal border border-gray/10 outline-none rounded-md px-4 focus:border-primary bg-white;
+}
+.form-field-white::placeholder {
+  @apply text-gray text-opacity-40 text-sm font-normal;
+}
+
+.select_re > div,
+.select_re > div > div,
+.select_re > div > div > div {
+  @apply min-h-0 border-none py-0;
+}
+.select_re > div > div > span {
+  @apply my-0;
+}
+
+.flex-center {
+  @apply flex items-center justify-center;
+}
+.custom-radio {
+  @apply flex-center text-sm border-[1px] border-gray border-opacity-10 cursor-pointer rounded-md px-2 py-3 min-w-[50px];
+}
+
+input:checked + .custom-radio {
+  @apply border-primary/0;
+}
+
+.custom-radio-new {
+  @apply rounded-md
+    text-sm
+    font-normal
+    bg-primary/10
+    border-[1px]
+    border-primary
+    border-opacity-10
+    py-3
+    px-5
+    outline-none
+    transition
+    focus:border-primary
+    active:border-primary
+    disabled:cursor-default disabled:bg-white flex-center duration-300 delay-150 ease-linear;
+}
+.custom-radio-new:hover {
+  @apply border-primary bg-primary text-white;
+}
+input:checked + .custom-radio-new {
+  @apply border-primary bg-primary text-white;
+}

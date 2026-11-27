@@ -1,0 +1,159 @@
+/* tables.css — react-data-table-component (rdt_*) overrides. */
+
+.rdt_Table {
+  /* overflow-clip, not hidden: hidden makes .rdt_Table the scroll container
+     for sticky children (loading spinner) so they never stick */
+  @apply !p-0 !border-0 !border-b !border-gray/10 !bg-transparent !rounded-none overflow-clip;
+}
+
+/* Keep the header scrolling with the rows (pre-v8 look), even with fixedHeader */
+.rdt_Table .rdt_headFixed {
+  position: static;
+}
+
+.rdt_Table .rdt_TableCol_Sortable {
+  @apply !justify-center text-lg;
+}
+
+.rdt_Table .rdt_TableCell {
+  @apply !justify-center text-base !border-b-0;
+}
+
+.rdt_Table .rdt_TableHeadRow {
+  background-color: transparent !important;
+  @apply py-3 !min-h-[unset] z-10;
+}
+
+.rdt_Table .rdt_TableRow {
+  @apply !min-h-[unset] !py-1 odd:!bg-gray/5 even:!bg-white/0;
+}
+
+.rdt_Table > div,
+.rdt_Pagination {
+  @apply !bg-transparent;
+}
+
+.rdt_Table .rdt_TableRow:hover {
+  background-color: transparent !important;
+  border-color: #f1f1f4 !important;
+  outline: none !important;
+}
+
+.rdt_Table .rdt_TableCol_Sortable {
+  @apply !text-grey-500 text-base;
+}
+
+.rdt_Table .rdt_TableRow:not(:last-of-type) {
+  @apply !border-b !border-dashed !border-grey-200;
+}
+
+.rdt_Table .rdt_TableCol .rdt_TableCol_Sortable {
+  @apply !flex flex-wrap !items-center gap-1 !justify-start !text-left;
+}
+
+.rdt_Table .rdt_TableCol .rdt_TableCol_Sortable > * {
+  @apply text-sm font-semibold text-gray;
+}
+
+.rdt_Table .rdt_TableCol .rdt_TableCol_Sortable > div:first-child {
+  @apply !w-[calc(100%_-_22px)];
+}
+
+.rdt_Table .rdt_TableCol .rdt_TableCol_Sortable .asc {
+  @apply text-primary;
+}
+
+.rdt_Table .rdt_TableCol .rdt_TableCol_Sortable .desc {
+  @apply text-primary/50;
+}
+
+.rdt_Table .rdt_TableRow .rdt_TableCell:first-of-type {
+  @apply !justify-start;
+}
+
+.rdt_Table .rdt_TableRow .rdt_TableCell {
+  @apply !justify-start !flex-wrap !capitalize;
+}
+
+.rdt_Table .rdt_TableRow .rdt_TableCell:nth-child(2) {
+  @apply !normal-case;
+}
+
+.rdt_Table .rdt_TableRow .rdt_TableCell > * {
+  @apply text-sm text-opacity-70 text-gray;
+}
+
+.rdt_Table .rdt_TableRow .rdt_TableCell a.rounded-full,
+.rdt_Table .rdt_TableRow .rdt_TableCell button.rounded-full {
+  background-color: transparent;
+  transition:
+    background-color 0.3s ease-in-out,
+    color 0.3s ease-in-out;
+}
+
+.rdt_Table .rdt_TableRow .rdt_TableCell a.rounded-full:hover,
+.rdt_Table .rdt_TableRow .rdt_TableCell button.rounded-full:hover {
+  background-color: #e60a54 !important;
+}
+
+.rdt_Table .rdt_TableRow .rdt_TableCell a svg,
+.rdt_Table .rdt_TableRow .rdt_TableCell button svg {
+  @apply text-primary text-sm duration-300 delay-150 ease-linear;
+}
+
+.rdt_Table .rdt_TableRow .rdt_TableCell a.rounded-full:hover svg,
+.rdt_Table .rdt_TableRow .rdt_TableCell button.rounded-full:hover svg {
+  color: #ffffff !important;
+}
+
+.rdt_Pagination {
+  @apply !border-none;
+}
+
+.rdt_Pagination > div {
+  @apply gap-1;
+}
+
+.rdt_Pagination select {
+  @apply border border-solid rounded-sm border-gray/10 !outline-none !shadow-none;
+}
+
+.rdt_Pagination button {
+  @apply fill-gray hover:!bg-primary hover:fill-white;
+}
+
+@keyframes rowHighlightPulse {
+  0% {
+    background-color: rgba(230, 10, 84, 0.18) !important;
+  }
+  60% {
+    background-color: rgba(230, 10, 84, 0.1) !important;
+  }
+  100% {
+    background-color: transparent !important;
+  }
+}
+
+.rdt_Table .rdt_TableRow.table-row-highlight {
+  animation: rowHighlightPulse 2.5s ease-out forwards;
+}
+
+/*
+ * v8 loading overlay (progressPending, with progressSkeleton={false}).
+ * - No rows yet: v8 renders a 96px strip under the header; in fixed-header
+ *   tables make it fill the visible area so the spinner is centered.
+ * - Rows present: v8 centers over the whole table body, which can be
+ *   off-screen in tall tables; pin it to the middle of the visible area.
+ */
+.rdt_responsiveWrapperFixed .rdt_bodyOverlayEmpty {
+  min-height: calc(100vh - 320px);
+}
+
+.rdt_responsiveWrapperFixed .rdt_bodyOverlay:not(.rdt_bodyOverlayEmpty) {
+  align-items: flex-start;
+}
+
+.rdt_responsiveWrapperFixed .rdt_bodyOverlay:not(.rdt_bodyOverlayEmpty) > * {
+  position: sticky;
+  top: calc(50vh - 140px);
+}

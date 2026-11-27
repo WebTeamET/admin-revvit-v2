@@ -1,0 +1,16 @@
+/* base.css — Tailwind entry + global base.
+   Split from the original monolithic index.css to match app-revvit's styles/ layout. */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  font-family: 'Poppins', sans-serif;
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}

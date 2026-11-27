@@ -76,6 +76,7 @@ const SoldVehicle = () => {
           placeholder: 'Search Sold Vehicles',
         }}
         customTitle='Sold'
+        titleClassName='font-bold'
       />
       <VehicleTable
         loading={loading}

@@ -134,7 +134,8 @@
   }
 }
 
-.rdt_Table .rdt_TableRow.table-row-highlight {
+.rdt_Table .rdt_TableRow.table-row-highlight,
+tr.table-row-highlight {
   animation: rowHighlightPulse 2.5s ease-out forwards;
 }
 

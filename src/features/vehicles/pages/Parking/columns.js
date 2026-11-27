@@ -62,8 +62,9 @@ export const columns = [
     selector: ({ year }) => year,
   },
   {
-    name: '',
+    name: 'Actions',
     sortable: false,
+    alignRight: true,
     selector: ({ action }) => action,
   },
 ]

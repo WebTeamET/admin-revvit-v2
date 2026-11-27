@@ -77,6 +77,7 @@ const RoleChangeRequests = () => {
             placeholder: 'Search Users',
           }}
           customTitle='Requests to switch roles'
+          titleClassName='font-bold'
           createLink={'/user/add'}
           showCreateLink={true}
         />

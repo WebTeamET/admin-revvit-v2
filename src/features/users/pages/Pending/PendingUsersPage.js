@@ -76,6 +76,7 @@ const PendingUser = () => {
           placeholder: 'Search Pending Users',
         }}
         customTitle='Pending'
+        titleClassName='font-bold'
         createLink={'/user/add'}
         showCreateLink={true}
       />

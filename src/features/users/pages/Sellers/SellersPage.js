@@ -77,6 +77,7 @@ const SellerUser = () => {
             placeholder: 'Search Sellers',
           }}
           customTitle='Sellers'
+          titleClassName='font-bold'
           createLink={'/user/add'}
           showCreateLink={true}
         />

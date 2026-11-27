@@ -81,6 +81,7 @@ const ShareInventoryRequests = () => {
             placeholder: 'Search Users',
           }}
           customTitle='Requests to share inventory'
+          titleClassName='font-bold'
           createLink={'/user/add'}
           showCreateLink={true}
         />

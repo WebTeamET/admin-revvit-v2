@@ -14,6 +14,7 @@ const Title = ({
   showCreateLink,
   beforeSearch,
   onCreate,
+  titleClassName = '',
 }) => {
   let searchText, setSearchText, handleSearch, placeholder
   if (Serchbox) {
@@ -60,7 +61,9 @@ const Title = ({
     <Fragment>
       <div className='flex w-full items-center justify-between flex-wrap gap-[12px] mb-[20px]'>
         {/* Title Section */}
-        <h1 className='text-[24px] text-[#0f172a] capitalize'>
+        <h1
+          className={`text-[24px] text-[#0f172a] capitalize ${titleClassName}`}
+        >
           {customTitle ? customTitle : heading}
         </h1>
 
@@ -135,6 +138,7 @@ Title.propTypes = {
   showCreateLink: PropTypes.bool,
   beforeSearch: PropTypes.node,
   onCreate: PropTypes.any,
+  titleClassName: PropTypes.string,
 }
 
 export default Title

@@ -73,11 +73,13 @@ const AllVehicle = () => {
           placeholder: 'Search Vehicles',
         }}
         customTitle='Vehicles'
+        titleClassName='font-bold'
         createLink={'/vin/decoder'}
         showCreateLink={true}
       />
 
       <VehicleTable
+        variant='card'
         loading={loading}
         columns={columns}
         vehicleList={vehicleList}

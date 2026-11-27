@@ -107,18 +107,21 @@ export const columns = [
     },
   },
   {
-    name: '',
+    name: 'Actions',
     sortable: false,
+    alignRight: true,
     cell: ({ _id }) => (
-      <ToolTip label='View'>
-        <Link
-          to={`/vehicle/buy-it-now/view/${_id}`}
-          className='px-1 py-1 w-7 h-7 duration-300 flex items-center justify-center ease-linear delay-150 rounded-full'
-          onClick={(e) => e.stopPropagation()}
-        >
-          <FaRegEye />
-        </Link>
-      </ToolTip>
+      <div className='flex items-center justify-end'>
+        <ToolTip label='View'>
+          <Link
+            to={`/vehicle/buy-it-now/view/${_id}`}
+            className='w-7 h-7 rounded-md text-[#e92063] hover:bg-[#e92063]/10 flex items-center justify-center transition-colors'
+            onClick={(e) => e.stopPropagation()}
+          >
+            <FaRegEye className='w-3.5 h-3.5' />
+          </Link>
+        </ToolTip>
+      </div>
     ),
   },
 ]

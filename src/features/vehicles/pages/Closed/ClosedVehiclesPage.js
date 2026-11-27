@@ -76,6 +76,7 @@ const ClosedVehicle = () => {
           placeholder: 'Search Closed Vehicles',
         }}
         customTitle='Closed'
+        titleClassName='font-bold'
       />
 
       <VehicleTable

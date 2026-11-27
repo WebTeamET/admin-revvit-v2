@@ -96,8 +96,9 @@ export const columns = [
     },
   },
   {
-    name: '',
+    name: 'Actions',
     sortable: false,
+    alignRight: true,
     selector: ({ action }) => action,
   },
 ]

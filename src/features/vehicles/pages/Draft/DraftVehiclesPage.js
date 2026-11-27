@@ -74,6 +74,7 @@ const DraftVehicle = () => {
           placeholder: 'Search Draft Vehicles',
         }}
         customTitle='Draft'
+        titleClassName='font-bold'
       />
       <VehicleTable
         loading={loading}

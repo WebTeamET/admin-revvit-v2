@@ -1,12 +1,8 @@
 import React from 'react'
 import PropTypes from 'prop-types'
-import {
-  LuChevronsLeft,
-  LuChevronLeft,
-  LuChevronRight,
-  LuChevronsRight,
-  LuChevronDown,
-} from 'react-icons/lu'
+import { LuChevronDown } from 'react-icons/lu'
+
+import TablePagination from 'ui/TablePagination'
 
 const PILL_TONE_CLASSES = {
   success: 'bg-[#dcfce7] text-[#15803d] border-[#bbf7d0]',
@@ -186,80 +182,15 @@ export const InventoryTableFooter = ({
   pageSize,
   onPageChange,
   onPageSizeChange,
-}) => {
-  const totalPages = Math.max(1, Math.ceil(totalItems / pageSize))
-  const safePage = Math.min(Math.max(1, page), totalPages)
-  const startItem = totalItems === 0 ? 0 : (safePage - 1) * pageSize + 1
-  const endItem = Math.min(totalItems, safePage * pageSize)
-
-  const navBtnClass =
-    'w-7 h-7 rounded-md border border-[#e2e8f0] bg-white text-[#64748b] flex items-center justify-center hover:bg-[#f1f5f9] disabled:opacity-40 disabled:pointer-events-none transition-colors'
-
-  return (
-    <div className='px-4 py-3 border-t border-[#e2e8f0] flex flex-wrap items-center justify-between gap-3 text-[12px] text-[#64748b]'>
-      <div className='flex items-center gap-2'>
-        <span>Rows per page</span>
-        <InventorySelect
-          ariaLabel='Rows per page'
-          value={pageSize}
-          onChange={(val) => onPageSizeChange(Number(val))}
-          options={[
-            { value: 10, label: '10' },
-            { value: 25, label: '25' },
-            { value: 50, label: '50' },
-          ]}
-        />
-      </div>
-
-      <div className='flex items-center gap-2'>
-        <span>
-          {startItem}–{endItem} of {totalItems}
-        </span>
-        <div className='flex items-center gap-1'>
-          <button
-            type='button'
-            aria-label='First page'
-            disabled={safePage <= 1}
-            onClick={() => onPageChange(1)}
-            className={navBtnClass}
-          >
-            <LuChevronsLeft className='w-3.5 h-3.5' />
-          </button>
-          <button
-            type='button'
-            aria-label='Previous page'
-            disabled={safePage <= 1}
-            onClick={() => onPageChange(safePage - 1)}
-            className={navBtnClass}
-          >
-            <LuChevronLeft className='w-3.5 h-3.5' />
-          </button>
-          <span className='px-2 text-[12px] font-medium text-[#0f172a]'>
-            Page {safePage} of {totalPages}
-          </span>
-          <button
-            type='button'
-            aria-label='Next page'
-            disabled={safePage >= totalPages}
-            onClick={() => onPageChange(safePage + 1)}
-            className={navBtnClass}
-          >
-            <LuChevronRight className='w-3.5 h-3.5' />
-          </button>
-          <button
-            type='button'
-            aria-label='Last page'
-            disabled={safePage >= totalPages}
-            onClick={() => onPageChange(totalPages)}
-            className={navBtnClass}
-          >
-            <LuChevronsRight className='w-3.5 h-3.5' />
-          </button>
-        </div>
-      </div>
-    </div>
-  )
-}
+}) => (
+  <TablePagination
+    totalItems={totalItems}
+    page={page}
+    pageSize={pageSize}
+    onPageChange={onPageChange}
+    onPageSizeChange={onPageSizeChange}
+  />
+)
 
 InventoryTableFooter.propTypes = {
   totalItems: PropTypes.number.isRequired,

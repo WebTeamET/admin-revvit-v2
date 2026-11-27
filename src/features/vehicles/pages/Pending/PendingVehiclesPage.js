@@ -74,6 +74,7 @@ const PendingVehicle = () => {
           placeholder: 'Search Pending Vehicles',
         }}
         customTitle='Pending'
+        titleClassName='font-bold'
       />
       <VehicleTable
         loading={loading}

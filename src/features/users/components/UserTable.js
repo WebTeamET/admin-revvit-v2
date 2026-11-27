@@ -1,8 +1,8 @@
 import React, { Fragment, useState } from 'react'
-import DataTable from 'react-data-table-component'
 import { NavLink } from 'react-router-dom'
 import PropTypes from 'prop-types'
 
+import CardTable from 'ui/CardTable'
 import NoDataComponent from 'ui/NoDataComponent'
 import DeleteUpdateModal from 'ui/DeleteUpdateModal'
 import ToolTip from 'ui/ToolTip'
@@ -11,86 +11,7 @@ import EditModal from 'ui/EditModal'
 import { Icons } from 'ui/Icons'
 import ToggleSwitch from 'ui/ToggleSwitch'
 
-const {
-  FiChevronDown,
-  FiTrash,
-  FaRegEdit,
-  FaRegEye,
-  FaSignInAlt,
-  FaMoneyBillWave,
-} = Icons
-
-const customTableStyles = {
-  table: {
-    style: {
-      backgroundColor: 'transparent',
-    },
-  },
-  header: {
-    style: {
-      display: 'none',
-    },
-  },
-  headCells: {
-    style: {
-      paddingLeft: '16px',
-      paddingRight: '16px',
-      fontSize: '12px',
-      fontWeight: '700',
-      color: '#3b3b3b',
-      textTransform: 'uppercase',
-      letterSpacing: '0.05em',
-    },
-  },
-  rows: {
-    style: {
-      backgroundColor: '#ffffff',
-      borderBottomWidth: '1px',
-      borderBottomColor: '#f1f5f9',
-      minHeight: '60px',
-      transitionProperty: 'all',
-      transitionDuration: '200ms',
-      '&:hover': {
-        backgroundColor: '#fff1f2', // Soft primary hover
-        cursor: 'pointer',
-      },
-    },
-  },
-  cells: {
-    style: {
-      paddingLeft: '16px',
-      paddingRight: '16px',
-      color: '#3b3b3b',
-      fontSize: '14px',
-    },
-  },
-  pagination: {
-    style: {
-      backgroundColor: '#ffffff',
-      borderTopWidth: '1px',
-      borderTopColor: '#f1f5f9',
-      color: '#3b3b3b',
-      fontSize: '13px',
-      minHeight: '52px',
-    },
-    pageButtonsStyle: {
-      color: '#3b3b3b',
-      fill: '#3b3b3b',
-      borderRadius: '6px',
-      padding: '4px',
-      margin: '0 2px',
-      transition: 'all 200ms ease',
-      '&:hover:not(:disabled)': {
-        backgroundColor: '#e92063',
-        color: '#ffffff',
-        fill: '#ffffff',
-      },
-      '&:focus': {
-        outline: 'none',
-      },
-    },
-  },
-}
+const { FiTrash, FaRegEdit, FaRegEye, FaSignInAlt, FaMoneyBillWave } = Icons
 
 const UserTable = ({
   loading,
@@ -136,78 +57,87 @@ const UserTable = ({
 
     const actionText = isApprove ? 'Approve' : 'Reject'
 
+    const iconBtnClass =
+      'w-7 h-7 rounded-md text-[#e92063] hover:bg-[#e92063]/10 flex items-center justify-center transition-colors'
+    const targetUserId = shareInventoryPage ? data.user._id : data._id
+
     return {
       ...data,
       action: (
-        <div className='flex items-center gap-[6px] mt-[4px]' role='group'>
+        <div className='flex items-center justify-end gap-1' role='group'>
           {loginAsUserHandler && (
             <ToolTip label='Login'>
               <button
-                onClick={() =>
-                  loginAsUserHandler(
-                    shareInventoryPage ? data.user._id : data._id,
-                  )
-                }
-                className='px-1 py-1 w-7 h-7 duration-300 flex items-center justify-center ease-linear delay-150 rounded-full'
+                type='button'
+                onClick={(e) => {
+                  e.stopPropagation()
+                  loginAsUserHandler(targetUserId)
+                }}
+                className={iconBtnClass}
               >
-                <FaSignInAlt />
+                <FaSignInAlt className='w-3.5 h-3.5' />
               </button>
             </ToolTip>
           )}
           <ToolTip label='View'>
             <NavLink
-              to={`/user/view/${shareInventoryPage ? data.user._id : data._id}`}
-              onClick={() =>
-                armRestore(shareInventoryPage ? data.user._id : data._id)
-              }
-              className='px-1 py-1 w-7 h-7 duration-300 flex items-center justify-center ease-linear delay-150 rounded-full'
+              to={`/user/view/${targetUserId}`}
+              onClick={(e) => {
+                e.stopPropagation()
+                armRestore(targetUserId)
+              }}
+              className={iconBtnClass}
             >
-              <FaRegEye />
+              <FaRegEye className='w-3.5 h-3.5' />
             </NavLink>
           </ToolTip>
           <ToolTip label='Edit'>
             <NavLink
-              to={`/user/edit/${shareInventoryPage ? data.user._id : data._id}`}
-              onClick={() =>
-                armRestore(shareInventoryPage ? data.user._id : data._id)
-              }
-              className='px-1 py-1 w-7 h-7 duration-300 flex items-center justify-center ease-linear delay-150 rounded-full'
+              to={`/user/edit/${targetUserId}`}
+              onClick={(e) => {
+                e.stopPropagation()
+                armRestore(targetUserId)
+              }}
+              className={iconBtnClass}
             >
-              <FaRegEdit />
+              <FaRegEdit className='w-3.5 h-3.5' />
             </NavLink>
           </ToolTip>
           {!hideFinancials && (
             <ToolTip label='Financials'>
               <NavLink
-                to={`/user/financials/${shareInventoryPage ? data.user._id : data._id}`}
-                onClick={() =>
-                  armRestore(shareInventoryPage ? data.user._id : data._id)
-                }
-                className='px-1 py-1 w-7 h-7 duration-300 flex items-center justify-center ease-linear delay-150 rounded-full'
+                to={`/user/financials/${targetUserId}`}
+                onClick={(e) => {
+                  e.stopPropagation()
+                  armRestore(targetUserId)
+                }}
+                className={iconBtnClass}
               >
-                <FaMoneyBillWave />
+                <FaMoneyBillWave className='w-3.5 h-3.5' />
               </NavLink>
             </ToolTip>
           )}
           <ToolTip label='Delete'>
             <button
-              onClick={() =>
-                deleteModalhandler(
-                  shareInventoryPage ? data.user._id : data._id,
-                )
-              }
-              className='px-1 py-1 w-7 h-7 duration-300 flex items-center justify-center ease-linear delay-150 rounded-full'
+              type='button'
+              onClick={(e) => {
+                e.stopPropagation()
+                deleteModalhandler(targetUserId)
+              }}
+              className={iconBtnClass}
             >
-              <FiTrash />
+              <FiTrash className='w-3.5 h-3.5' />
             </button>
           </ToolTip>
         </div>
       ),
       approve: (
         <button
-          onClick={() =>
-            editModalhandler(shareInventoryPage ? data.user._id : data._id)
-          }
+          type='button'
+          onClick={(e) => {
+            e.stopPropagation()
+            editModalhandler(targetUserId)
+          }}
           className={`px-[12px] py-[6px] text-[11px] font-bold tracking-[0.5px] uppercase rounded-[6px] transition-all duration-200 shadow-sm ${
             isApprove
               ? 'bg-[#e92063] text-white hover:bg-[#e92063]/90 shadow-[#e92063]/25'
@@ -220,7 +150,9 @@ const UserTable = ({
       buying_fee: (data.role == 'buyer' ||
         data?.is_buyer_details_completed == true) && (
         <button
-          onClick={() => {
+          type='button'
+          onClick={(e) => {
+            e.stopPropagation()
             setBuyingFee(data.buying_fee)
             buyFeesModalHandler(data._id)
           }}
@@ -298,45 +230,21 @@ const UserTable = ({
           </span>
         </div>
       ) : (
-        <Fragment>
-          <div className='border border-[#3b3b3b]/10 rounded-[12px] overflow-hidden shadow-sm bg-white p-[4px]'>
-            <DataTable
-              customStyles={customTableStyles}
-              data={data}
-              columns={columns}
-              keyField='_id'
-              sortIcon={
-                <FiChevronDown size={12} className='text-[#e92063] ml-[4px]' />
-              }
-              fixedHeader
-              fixedHeaderScrollHeight='calc(100vh - 250px)'
-              pagination
-              paginationServer
-              paginationTotalRows={totalRecords}
-              paginationPerPage={pageSize}
-              paginationDefaultPage={currentPage}
-              paginationRowsPerPageOptions={[10, 20, 30, 40, 60, 80, 100]}
-              onChangePage={handlePageChange}
-              onChangeRowsPerPage={handlePerPageChange}
-              highlightOnHover
-              noDataComponent={noDataComponent}
-              pointerOnHover
-              onRowClicked={handleRowClick}
-              noHeader
-              persistTableHead={true}
-              progressPending={searchLoading}
-              progressSkeleton={false}
-              progressComponent={
-                <div className='w-full flex flex-col justify-center items-center py-[32px]'>
-                  <div className='h-[36px] w-[36px] animate-spin rounded-full border-[2.5px] border-[#e92063]/20 border-t-[#e92063]'></div>
-                  <span className='mt-[12px] text-[13px] font-medium text-[#3b3b3b]/60'>
-                    Updating list...
-                  </span>
-                </div>
-              }
-            />
-          </div>
-        </Fragment>
+        <CardTable
+          columns={columns}
+          data={data}
+          getRowId={(row) =>
+            shareInventoryPage ? row?.user?._id || row?._id : row._id
+          }
+          onRowClick={handleRowClick}
+          searchLoading={searchLoading}
+          noDataComponent={noDataComponent}
+          totalRecords={totalRecords}
+          currentPage={currentPage}
+          pageSize={pageSize}
+          onPageChange={handlePageChange}
+          onPageSizeChange={handlePerPageChange}
+        />
       )}
 
       {updateUserModel && (

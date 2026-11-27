@@ -74,6 +74,7 @@ const ScheduledVehicle = () => {
           placeholder: 'Search Scheduled Vehicles',
         }}
         customTitle='Scheduled'
+        titleClassName='font-bold'
       />
       <VehicleTable
         loading={loading}

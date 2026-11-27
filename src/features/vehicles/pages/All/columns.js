@@ -2,6 +2,7 @@ import React from 'react'
 
 import ToolTip from 'ui/ToolTip'
 import CopyToClipboard from 'utils/copyVinToClipboard'
+import { renderStatusPill } from 'utils/statusStyles/statusStyles'
 import { Link } from 'react-router-dom'
 
 export const columns = [
@@ -78,16 +79,13 @@ export const columns = [
     },
     cell: (row) => {
       const isBuyItNow = row.status === 'live' && row.launchToBuy
-      return (
-        <span className={isBuyItNow ? 'normal-case' : 'capitalize'}>
-          {isBuyItNow ? 'Buy it now' : row.status}
-        </span>
-      )
+      return renderStatusPill(isBuyItNow ? 'Buy it now' : row.status)
     },
   },
   {
-    name: '',
+    name: 'Actions',
     sortable: false,
+    alignRight: true,
     selector: ({ action }) => action,
   },
 ]

@@ -143,6 +143,7 @@ const AllUser = () => {
             placeholder: 'Search Users',
           }}
           customTitle='Users'
+          titleClassName='font-bold'
           createLink={'/user/add'}
           showCreateLink={true}
         />

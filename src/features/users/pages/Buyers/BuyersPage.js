@@ -144,6 +144,7 @@ const BuyerUser = () => {
             placeholder: 'Search Buyers',
           }}
           customTitle='Buyers'
+          titleClassName='font-bold'
           createLink={'/user/add'}
           showCreateLink={true}
         />

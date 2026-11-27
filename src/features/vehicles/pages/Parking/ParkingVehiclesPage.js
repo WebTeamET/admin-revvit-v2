@@ -74,6 +74,7 @@ const ParkingVehicle = () => {
           placeholder: 'Search Parking Vehicles',
         }}
         customTitle='Parking'
+        titleClassName='font-bold'
       />
       <VehicleTable
         loading={loading}

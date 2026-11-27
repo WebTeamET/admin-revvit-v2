@@ -75,6 +75,7 @@ const BuyItNowVehicle = () => {
           placeholder: 'Search Buy It Now Vehicles',
         }}
         customTitle='Buy It Now'
+        titleClassName='font-bold'
       />
       <VehicleTable
         loading={loading}

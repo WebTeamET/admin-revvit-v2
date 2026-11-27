@@ -1,5 +1,6 @@
 import React from 'react'
 import ToolTip from 'ui/ToolTip'
+import { renderUserRolePill } from 'utils/statusStyles/statusStyles'
 
 export const columns = [
   {
@@ -39,34 +40,7 @@ export const columns = [
       if (row.role === 'seller') return 'Seller'
       return row.role
     },
-    cell: ({ user: row }) => {
-      console.log('rowwww', row)
-      const isBoth =
-        row.is_buyer_details_completed && row.is_seller_details_completed
-      const role = row.role
-
-      let label = 'Unknown'
-      let theme = 'bg-[#64748b]/[0.1] text-[#64748b] border-[#64748b]/[0.2]' // Default Gray
-
-      if (isBoth) {
-        label = 'Buyer-Seller'
-        theme = 'bg-[#6366f1]/[0.1] text-[#6366f1] border-[#6366f1]/[0.2]' // Indigo
-      } else if (role === 'seller') {
-        label = 'Seller'
-        theme = 'bg-[#ef4444]/[0.1] text-[#ef4444] border-[#ef4444]/[0.2]' // Primary Red
-      } else if (role === 'buyer') {
-        label = 'Buyer'
-        theme = 'bg-[#0ea5e9]/[0.1] text-[#0ea5e9] border-[#0ea5e9]/[0.2]' // Blue/Chart-2
-      }
-
-      return (
-        <span
-          className={`inline-flex px-[10px] py-[4px] rounded-full text-[12px] font-[500] border ${theme}`}
-        >
-          {label}
-        </span>
-      )
-    },
+    cell: ({ user: row }) => renderUserRolePill(row),
   },
   {
     name: 'Contact Email',
@@ -96,8 +70,9 @@ export const columns = [
     selector: ({ approve }) => approve || '-',
   },
   {
-    name: '',
+    name: 'Actions',
     sortable: false,
+    alignRight: true,
     selector: ({ action }) => action || '',
   },
 ]

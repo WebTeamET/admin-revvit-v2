@@ -78,6 +78,7 @@ const LiveVehicle = () => {
           placeholder: 'Search Live Vehicles',
         }}
         customTitle='Live'
+        titleClassName='font-bold'
       />
       <VehicleTable
         loading={loading}

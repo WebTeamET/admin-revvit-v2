@@ -3,6 +3,7 @@ import DataTable from 'react-data-table-component'
 import { tableStyles } from 'utils/tableStyles/tableStyles'
 import { NavLink, useNavigate } from 'react-router-dom'
 
+import CardTable from 'ui/CardTable'
 import NoDataComponent from 'ui/NoDataComponent'
 import DeleteUpdateModal from 'ui/DeleteUpdateModal'
 import ToolTip from 'ui/ToolTip'
@@ -56,6 +57,7 @@ const VehicleTable = ({
   serverSortColumnId,
   onServerSort,
   armRestore = () => {},
+  variant = 'card',
 }) => {
   const navigate = useNavigate()
   const handleEditClick = (userId, vehicleId) => {
@@ -85,7 +87,7 @@ const VehicleTable = ({
   }
 
   const handleSort = (column, sortDirection) => {
-    if (column.id === serverSortColumnId) {
+    if (sortServer && column.id === serverSortColumnId) {
       setLocalSort({ column: null, direction: 'asc' })
       onServerSort?.(sortDirection)
     } else {
@@ -93,12 +95,20 @@ const VehicleTable = ({
     }
   }
 
+  const isCardVariant = variant === 'card'
+  const iconBtnClass = isCardVariant
+    ? 'w-7 h-7 rounded-md text-[#e92063] hover:bg-[#e92063]/10 flex items-center justify-center transition-colors'
+    : 'px-1 py-1 w-7 h-7 duration-300 flex items-center justify-center ease-linear delay-150 rounded-full'
+
   let data = vehicleList?.map((data) => {
     return {
       ...data,
 
       action: (
-        <div className='flex flex-wrap gap-2 mt-1' role='group'>
+        <div
+          className={`flex items-center ${isCardVariant ? 'justify-end gap-1' : 'flex-wrap gap-2 mt-1'}`}
+          role='group'
+        >
           {(status === 'all' || status === 'draft' || status === 'parking') &&
             data.status !== 'live' && (
               <ToolTip label='Edit'>
@@ -108,9 +118,9 @@ const VehicleTable = ({
                     e.stopPropagation()
                     handleEditClick(data?.user?._id, data._id)
                   }}
-                  className='px-1 py-1 w-7 h-7 duration-300 flex items-center justify-center ease-linear delay-150 rounded-full'
+                  className={iconBtnClass}
                 >
-                  <FaRegEdit />
+                  <FaRegEdit className={isCardVariant ? 'w-3.5 h-3.5' : ''} />
                 </button>
               </ToolTip>
             )}
@@ -125,22 +135,23 @@ const VehicleTable = ({
                 e.stopPropagation()
                 armRestore(data._id)
               }}
-              className='px-1 py-1 w-7 h-7 duration-300 flex items-center justify-center ease-linear delay-150 rounded-full'
+              className={iconBtnClass}
             >
-              <FaRegEye />
+              <FaRegEye className={isCardVariant ? 'w-3.5 h-3.5' : ''} />
             </NavLink>
           </ToolTip>
           {(status === 'all' || status === 'draft' || status === 'parking') &&
             data.status !== 'live' && (
               <ToolTip label='Delete'>
                 <button
+                  type='button'
                   onClick={(e) => {
                     e.stopPropagation()
                     deleteModalhandler(data?._id)
                   }}
-                  className='px-1 py-1 w-7 h-7 duration-300 flex items-center justify-center ease-linear delay-150 rounded-full'
+                  className={iconBtnClass}
                 >
-                  <FiTrash />
+                  <FiTrash className={isCardVariant ? 'w-3.5 h-3.5' : ''} />
                 </button>
               </ToolTip>
             )}
@@ -151,7 +162,7 @@ const VehicleTable = ({
               <ToolTip label='View Offers'>
                 <button
                   type='button'
-                  className='px-1 py-1 w-7 h-7 duration-300 flex items-center justify-center ease-linear delay-150 rounded-full text-green-600 hover:bg-green-100'
+                  className={iconBtnClass}
                   onClick={(e) => {
                     e.stopPropagation()
                     handleViewOffers(
@@ -160,7 +171,9 @@ const VehicleTable = ({
                     )
                   }}
                 >
-                  <FaMoneyBillWave className='w-4 h-4' />
+                  <FaMoneyBillWave
+                    className={isCardVariant ? 'w-3.5 h-3.5' : 'w-4 h-4'}
+                  />
                 </button>
               </ToolTip>
             )}
@@ -170,7 +183,7 @@ const VehicleTable = ({
               <ToolTip label='View Counter Offers'>
                 <button
                   type='button'
-                  className='px-1 py-1 w-7 h-7 duration-300 flex items-center justify-center ease-linear delay-150 rounded-full text-blue-600 hover:bg-blue-100'
+                  className={iconBtnClass}
                   onClick={(e) => {
                     e.stopPropagation()
                     handleViewCounterOffers(
@@ -179,7 +192,9 @@ const VehicleTable = ({
                     )
                   }}
                 >
-                  <FaExchangeAlt className='w-4 h-4' />
+                  <FaExchangeAlt
+                    className={isCardVariant ? 'w-3.5 h-3.5' : 'w-4 h-4'}
+                  />
                 </button>
               </ToolTip>
             )}
@@ -188,9 +203,13 @@ const VehicleTable = ({
     }
   })
 
-  if (sortServer && localSort.column) {
-    const selector = localSort.column.selector
-    data = [...data].sort((a, b) => compareValues(selector(a), selector(b)))
+  if (!isCardVariant && sortServer && localSort.column) {
+    if (localSort.column.sortFunction) {
+      data = [...data].sort((a, b) => localSort.column.sortFunction(a, b))
+    } else if (localSort.column.selector) {
+      const selector = localSort.column.selector
+      data = [...data].sort((a, b) => compareValues(selector(a), selector(b)))
+    }
     if (localSort.direction === 'desc') data.reverse()
   }
 
@@ -212,6 +231,23 @@ const VehicleTable = ({
         <div className='w-full flex justify-center items-center'>
           <div className='h-16 w-16 animate-spin rounded-full border-4 border-solid border-primary border-t-transparent'></div>
         </div>
+      ) : isCardVariant ? (
+        <CardTable
+          columns={columns}
+          data={data}
+          getRowId={(row) => row._id}
+          onRowClick={handleRowClick}
+          searchLoading={searchLoading}
+          noDataComponent={noDataComponent}
+          totalRecords={totalRecords}
+          currentPage={currentPage}
+          pageSize={pageSize}
+          onPageChange={handlePageChange}
+          onPageSizeChange={handlePerPageChange}
+          sortServer={sortServer}
+          serverSortColumnId={serverSortColumnId}
+          onServerSort={onServerSort}
+        />
       ) : (
         <Fragment>
           <DataTable
@@ -454,6 +490,7 @@ VehicleTable.propTypes = {
   serverSortColumnId: PropTypes.string,
   onServerSort: PropTypes.func,
   armRestore: PropTypes.func,
+  variant: PropTypes.oneOf(['default', 'card']),
 }
 
 export default VehicleTable

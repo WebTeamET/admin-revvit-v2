@@ -9,6 +9,7 @@ import {
   LuHome,
   LuCar,
   LuUsers,
+  LuWarehouse,
   LuSettings,
   LuMegaphone,
   LuChevronDown,
@@ -92,6 +93,16 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen }) => {
     { to: '/user/share-inventory-list', label: 'Shared Inventories' },
     { to: '/user/seller', label: 'Sellers' },
     { to: '/user/buyer', label: 'Buyers' },
+  ]
+  const inventoryMenuLinks = [
+    { to: '/inventory/active', label: 'Active inventory' },
+    { to: '/inventory/sold', label: 'Sold' },
+    { to: '/inventory/export-pipeline', label: 'Export pipeline' },
+    { to: '/inventory/canadian-sales', label: 'Canadian sales' },
+    { to: '/inventory/work-approvals', label: 'Work approvals' },
+    { to: '/inventory/payments-release', label: 'Payments & release' },
+    { to: '/inventory/reports', label: 'Reports' },
+    { to: '/inventory/settings', label: 'Settings' },
   ]
   const settingMenuLinks = [
     { to: '/setting/offer-time', label: 'Offer Timeframe' },
@@ -235,15 +246,64 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen }) => {
             )}
           </SidebarLinkGroup>
 
-          {/* Settings Group */}
+          {/* Inventory Group */}
           <SidebarLinkGroup
-            activeCondition={pathname.includes('setting')}
+            activeCondition={pathname.startsWith('/inventory')}
             closeMenu={closeMenu}
           >
             {(handleClick, open) => (
               <Fragment>
                 <button
-                  className={navItemClass(pathname.includes('setting'))}
+                  className={navItemClass(pathname.startsWith('/inventory'))}
+                  onClick={(e) => {
+                    e.preventDefault()
+                    if (!sidebarExpanded) {
+                      setSidebarExpanded(true)
+                    }
+                    handleClick()
+                  }}
+                >
+                  <LuWarehouse className='w-[18px] h-[18px] shrink-0' />
+                  <span className='flex-1 text-left'>Inventory</span>
+                  {open ? (
+                    <LuChevronUp className='w-[16px] h-[16px]' />
+                  ) : (
+                    <LuChevronDown className='w-[16px] h-[16px]' />
+                  )}
+                </button>
+                <div className={`overflow-hidden ${!open && 'hidden'}`}>
+                  <div className='ml-[20px] mt-[4px] mb-[4px] space-y-[1px] border-l-[2px] border-[#ffffff]/[0.15] pl-[12px]'>
+                    {inventoryMenuLinks.map((link, i) => (
+                      <NavLink
+                        key={i}
+                        to={link.to}
+                        onClick={() => setSidebarOpen(false)}
+                      >
+                        {({ isActive }) => (
+                          <div className={subNavItemClass(isActive)}>
+                            <span
+                              className={`w-[6px] h-[6px] rounded-full shrink-0 ${isActive ? 'bg-[#ffffff]' : 'bg-[#e92063]'}`}
+                            ></span>
+                            <span>{link.label}</span>
+                          </div>
+                        )}
+                      </NavLink>
+                    ))}
+                  </div>
+                </div>
+              </Fragment>
+            )}
+          </SidebarLinkGroup>
+
+          {/* Settings Group */}
+          <SidebarLinkGroup
+            activeCondition={pathname.startsWith('/setting')}
+            closeMenu={closeMenu}
+          >
+            {(handleClick, open) => (
+              <Fragment>
+                <button
+                  className={navItemClass(pathname.startsWith('/setting'))}
                   onClick={(e) => {
                     e.preventDefault()
                     sidebarExpanded ? handleClick() : setSidebarExpanded(true)

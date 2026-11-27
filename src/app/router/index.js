@@ -1,4 +1,5 @@
 import { lazy } from 'react'
+import { Navigate } from 'react-router-dom'
 
 const Home = lazy(() => import('features/dashboard/pages/HomePage'))
 
@@ -154,6 +155,31 @@ const VehicleReport = lazy(
 )
 const TopBuyers = lazy(() => import('../../pages/top-buyers/top-buyers'))
 
+const ActiveInventory = lazy(
+  () => import('features/inventory/pages/ActiveInventoryPage'),
+)
+const SoldInventory = lazy(
+  () => import('features/inventory/pages/SoldInventoryPage'),
+)
+const ExportPipeline = lazy(
+  () => import('features/inventory/pages/ExportPipelinePage'),
+)
+const CanadianSales = lazy(
+  () => import('features/inventory/pages/CanadianSalesPage'),
+)
+const WorkApprovals = lazy(
+  () => import('features/inventory/pages/WorkApprovalsPage'),
+)
+const PaymentsRelease = lazy(
+  () => import('features/inventory/pages/PaymentsReleasePage'),
+)
+const InventoryReports = lazy(
+  () => import('features/inventory/pages/InventoryReportsPage'),
+)
+const InventorySettings = lazy(
+  () => import('features/inventory/pages/InventorySettingsPage'),
+)
+
 const AllRoutes = [
   { path: '/', element: <Home /> },
   { path: '/vehicle/all', element: <AllVehicle /> },
@@ -190,6 +216,40 @@ const AllRoutes = [
   { path: '/user/edit/:id', element: <EditUser /> },
   { path: '/user/view/:id', element: <View /> },
   { path: '/user/financials/:id', element: <UserFinancials /> },
+
+  { path: '/inventory', element: <Navigate to='/inventory/active' replace /> },
+  {
+    path: '/inventory/active',
+    element: <ActiveInventory />,
+  },
+  {
+    path: '/inventory/sold',
+    element: <SoldInventory />,
+  },
+  {
+    path: '/inventory/export-pipeline',
+    element: <ExportPipeline />,
+  },
+  {
+    path: '/inventory/canadian-sales',
+    element: <CanadianSales />,
+  },
+  {
+    path: '/inventory/work-approvals',
+    element: <WorkApprovals />,
+  },
+  {
+    path: '/inventory/payments-release',
+    element: <PaymentsRelease />,
+  },
+  {
+    path: '/inventory/reports',
+    element: <InventoryReports />,
+  },
+  {
+    path: '/inventory/settings',
+    element: <InventorySettings />,
+  },
 
   { path: '/setting/offer-time', element: <TimeFrame /> },
   { path: '/setting/default-buyer-fee', element: <DefaultBuyerFee /> },

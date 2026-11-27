@@ -68,6 +68,7 @@ const crossFeaturePattern = (feature) => ({
 const FEATURES = [
   'vehicles',
   'users',
+  'inventory',
   'settings',
   'announcements',
   'notifications',

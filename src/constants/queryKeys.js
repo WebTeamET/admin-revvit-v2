@@ -49,6 +49,11 @@ export const queryKeys = {
     all: ['featureFlags'],
     list: () => ['featureFlags', 'list'],
   },
+  support: {
+    all: ['support'],
+    list: (filters = {}) => ['support', 'list', filters],
+    detail: (id) => ['support', 'detail', id],
+  },
 }
 
 export default queryKeys

@@ -6,6 +6,7 @@ import {
   initialMaintenanceConfig,
   initialNotifications,
   initialOptions,
+  initialSupportRequests,
   initialTaxes,
   initialTemplates,
   initialTerms,
@@ -28,6 +29,7 @@ const state = {
   appVersion: { ...initialAppVersion },
   maintenanceConfig: { ...initialMaintenanceConfig },
   timeframes: { ...initialTimeframes },
+  supportRequests: structuredClone(initialSupportRequests),
 }
 
 const socketListeners = new Set()
@@ -99,7 +101,7 @@ const userSummary = (u) => ({
   user_dealer_details: u.user_dealer_details,
 })
 
-const getRouteParts = (rawUrl = '') => {
+const getRouteParts = (rawUrl = '', configParams = null) => {
   let clean = rawUrl
   try {
     if (rawUrl.startsWith('http://') || rawUrl.startsWith('https://')) {
@@ -112,7 +114,15 @@ const getRouteParts = (rawUrl = '') => {
   clean = clean.replace(/^\/api\/v1\/admin/, '')
   if (!clean.startsWith('/')) clean = `/${clean}`
   const [pathname, query = ''] = clean.split('?')
-  return { pathname, params: new URLSearchParams(query) }
+  const params = new URLSearchParams(query)
+  if (configParams && typeof configParams === 'object') {
+    Object.entries(configParams).forEach(([key, val]) => {
+      if (val !== undefined && val !== null && !params.has(key)) {
+        params.set(key, String(val))
+      }
+    })
+  }
+  return { pathname, params }
 }
 
 const buildSalesReportRows = (params) => {
@@ -202,7 +212,7 @@ const buildDashboardStats = () => {
 
 export const handleMockRequest = async (config) => {
   const method = (config.method || 'GET').toUpperCase()
-  const { pathname, params } = getRouteParts(config.url)
+  const { pathname, params } = getRouteParts(config.url, config.params)
   const body = parsePayload(config.data)
 
   const ok = (data) => ({
@@ -1873,6 +1883,218 @@ export const handleMockRequest = async (config) => {
         { name: 'Oct', value: 49200 },
         { name: 'Nov', value: 51450 },
       ],
+    })
+  }
+
+  // --- CONTACT SUPPORT ---
+  if (method === 'GET' && pathname === '/support/list') {
+    const search = params.get('search') || ''
+    const statusFilter = params.get('status') || 'all'
+    const sortField = params.get('sortField') || 'createdAt'
+    const sortOrder = params.get('sortOrder') === 'asc' ? 'asc' : 'desc'
+
+    const statusCounts = {
+      all: state.supportRequests.length,
+      Open: state.supportRequests.filter((t) => t.status === 'Open').length,
+      'In Progress': state.supportRequests.filter(
+        (t) => t.status === 'In Progress',
+      ).length,
+      Resolved: state.supportRequests.filter((t) => t.status === 'Resolved')
+        .length,
+      Closed: state.supportRequests.filter((t) => t.status === 'Closed').length,
+      unresolved: state.supportRequests.filter(
+        (t) => t.status === 'Open' || t.status === 'In Progress',
+      ).length,
+    }
+
+    const filtered = state.supportRequests
+      .filter((t) => {
+        if (
+          statusFilter &&
+          statusFilter !== 'all' &&
+          t.status.toLowerCase() !== statusFilter.toLowerCase()
+        ) {
+          return false
+        }
+        return matchesSearch(search, [
+          t.ticketId,
+          t.requesterName,
+          t.requesterEmail,
+          t.subject,
+          t.category,
+          t.description,
+          t.vin,
+        ])
+      })
+      .sort((a, b) => {
+        const mul = sortOrder === 'asc' ? 1 : -1
+        if (sortField === 'createdAt' || sortField === 'updatedAt') {
+          return (
+            (new Date(a[sortField]).getTime() -
+              new Date(b[sortField]).getTime()) *
+            mul
+          )
+        }
+        return (
+          String(a[sortField] || '').localeCompare(
+            String(b[sortField] || ''),
+            undefined,
+            { numeric: true, sensitivity: 'base' },
+          ) * mul
+        )
+      })
+
+    const pg = paginate(filtered, params)
+    return ok({
+      success: true,
+      supportRequests: pg.rows,
+      totalRecords: pg.totalRecords,
+      totalPages: pg.totalPages,
+      currentPage: pg.currentPage,
+      statusCounts,
+    })
+  }
+
+  if (method === 'GET' && pathname.startsWith('/support/details/')) {
+    const id = pathname.split('/').pop()
+    const ticket = state.supportRequests.find(
+      (t) => t._id === id || t.ticketId === id,
+    )
+    if (!ticket) {
+      return {
+        data: { success: false, message: 'Support request not found' },
+        status: 404,
+        statusText: 'Not Found',
+        headers: {},
+        config,
+      }
+    }
+    return ok({ success: true, supportRequest: ticket })
+  }
+
+  if (method === 'PATCH' && pathname.startsWith('/support/status/')) {
+    const id = pathname.split('/').pop()
+    const allowedStatuses = ['Open', 'In Progress', 'Resolved', 'Closed']
+    if (!allowedStatuses.includes(body?.status)) {
+      return {
+        data: { success: false, message: 'Invalid support ticket status' },
+        status: 400,
+        statusText: 'Bad Request',
+        headers: {},
+        config,
+      }
+    }
+    const idx = state.supportRequests.findIndex(
+      (t) => t._id === id || t.ticketId === id,
+    )
+    if (idx === -1) {
+      return {
+        data: { success: false, message: 'Support request not found' },
+        status: 404,
+        statusText: 'Not Found',
+        headers: {},
+        config,
+      }
+    }
+    state.supportRequests[idx] = {
+      ...state.supportRequests[idx],
+      status: body.status,
+      updatedAt: new Date().toISOString(),
+    }
+    return ok({
+      success: true,
+      supportRequest: state.supportRequests[idx],
+      message: `Ticket status updated to ${body.status}`,
+    })
+  }
+
+  if (method === 'POST' && pathname.startsWith('/support/reply/')) {
+    const id = pathname.split('/').pop()
+    const text = String(body?.message || '').trim()
+    if (!text) {
+      return {
+        data: { success: false, message: 'Reply message is required' },
+        status: 400,
+        statusText: 'Bad Request',
+        headers: {},
+        config,
+      }
+    }
+    const idx = state.supportRequests.findIndex(
+      (t) => t._id === id || t.ticketId === id,
+    )
+    if (idx === -1) {
+      return {
+        data: { success: false, message: 'Support request not found' },
+        status: 404,
+        statusText: 'Not Found',
+        headers: {},
+        config,
+      }
+    }
+    const now = new Date().toISOString()
+    const replyEntry = {
+      id: makeId('sup_m'),
+      sender: state.adminDetails?.username || 'Revvit Dealer Support',
+      senderType: 'admin',
+      text,
+      createdAt: now,
+    }
+    const current = state.supportRequests[idx]
+    state.supportRequests[idx] = {
+      ...current,
+      status: current.status === 'Open' ? 'In Progress' : current.status,
+      updatedAt: now,
+      messages: [...(current.messages || []), replyEntry],
+    }
+    return ok({
+      success: true,
+      supportRequest: state.supportRequests[idx],
+      message: 'Response sent to user',
+    })
+  }
+
+  if (method === 'POST' && pathname.startsWith('/support/notes/')) {
+    const id = pathname.split('/').pop()
+    const text = String(body?.note || '').trim()
+    if (!text) {
+      return {
+        data: { success: false, message: 'Internal note cannot be empty' },
+        status: 400,
+        statusText: 'Bad Request',
+        headers: {},
+        config,
+      }
+    }
+    const idx = state.supportRequests.findIndex(
+      (t) => t._id === id || t.ticketId === id,
+    )
+    if (idx === -1) {
+      return {
+        data: { success: false, message: 'Support request not found' },
+        status: 404,
+        statusText: 'Not Found',
+        headers: {},
+        config,
+      }
+    }
+    const now = new Date().toISOString()
+    const noteEntry = {
+      id: makeId('note'),
+      author: state.adminDetails?.username || 'Revvit Admin',
+      text,
+      createdAt: now,
+    }
+    const current = state.supportRequests[idx]
+    state.supportRequests[idx] = {
+      ...current,
+      updatedAt: now,
+      internalNotes: [...(current.internalNotes || []), noteEntry],
+    }
+    return ok({
+      success: true,
+      supportRequest: state.supportRequests[idx],
+      message: 'Internal note added',
     })
   }
 

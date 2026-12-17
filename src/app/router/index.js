@@ -179,6 +179,8 @@ const InventoryReports = lazy(
 const InventorySettings = lazy(
   () => import('features/inventory/pages/InventorySettingsPage'),
 )
+const SupportList = lazy(() => import('features/support/pages/SupportListPage'))
+const SupportView = lazy(() => import('features/support/pages/SupportViewPage'))
 
 const AllRoutes = [
   { path: '/', element: <Home /> },
@@ -290,6 +292,8 @@ const AllRoutes = [
   { path: '/maintenance', element: <AdminMaintenance /> },
   { path: '/app-version', element: <AdminVersion /> },
   { path: '/feature-flags', element: <FeatureFlags /> },
+  { path: '/contact-support', element: <SupportList /> },
+  { path: '/contact-support/view/:id', element: <SupportView /> },
 ]
 
 export default AllRoutes

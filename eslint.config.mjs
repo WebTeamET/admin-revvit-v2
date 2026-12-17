@@ -75,6 +75,7 @@ const FEATURES = [
   'reports',
   'dashboard',
   'auth',
+  'support',
 ]
 
 const featureConfig = (feature) => ({

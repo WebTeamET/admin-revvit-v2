@@ -22,6 +22,7 @@ import {
   LuTrophy,
   LuShoppingCart,
   LuFlag,
+  LuHeadphones,
 } from 'react-icons/lu'
 
 const Sidebar = ({ sidebarOpen, setSidebarOpen }) => {
@@ -422,6 +423,19 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen }) => {
               <div className={navItemClass(isActive)}>
                 <LuFlag className='w-[18px] h-[18px] shrink-0' />
                 <span className='flex-1 text-left'>Feature Flags</span>
+              </div>
+            )}
+          </NavLink>
+
+          <NavLink to='/contact-support' onClick={() => setSidebarOpen(false)}>
+            {({ isActive }) => (
+              <div
+                className={navItemClass(
+                  isActive || pathname.startsWith('/contact-support'),
+                )}
+              >
+                <LuHeadphones className='w-[18px] h-[18px] shrink-0' />
+                <span className='flex-1 text-left'>Contact Support</span>
               </div>
             )}
           </NavLink>
